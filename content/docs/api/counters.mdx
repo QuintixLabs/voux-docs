@@ -35,12 +35,43 @@ Add tags if you want:
 - `mode`: `unique` or `unlimited`
 - `tags`: repeat the param to filter by multiple tags
 - `sort`: `newest`, `oldest`, `views`, `views_asc`, `last_hit`
+- `q`: search
+- `inactive`: `1` to only get inactive counters
+- `owner`: `me` to only get your own (for admins)
+
+## List counter IDs
+
+- `GET /api/counters/ids` — **[Admin / Member]**
+
+Returns the IDs of every counter that matches, on all pages. It takes the same filters as the list.
+
+```json title="JSON"
+{ "ids": ["abc123", "def456"] }
+```
 
 ## Get one counter
 
 - `GET /api/counters/:id` — **[Public]**
 
 Returns the counter info and embed snippet **(notes are hidden)**.
+
+```json title="JSON"
+{
+  "counter": {
+    "id": "abc123",
+    "label": "Views:",
+    "value": "120",
+    "cooldownMode": "unique",
+    "createdAt": 1700000000000,
+    "lastHit": 1700000000000,
+    "hitsToday": 4
+  },
+  "embedCode": "<script async src=\"https://your-domain/embed/abc123.js\"></script>",
+  "embedSvgCode": "<img src=\"https://your-domain/embed/abc123.svg\" alt=\"Voux counter\">"
+}
+```
+
+`value` is text, not a number. There are a few more fields, like the daily views in `activity`.
 
 ## Update a counter
 
@@ -69,19 +100,50 @@ Returns the counter info and embed snippet **(notes are hidden)**.
 - `DELETE /api/counters?mode=unique` — **[Admin / Member]**
 - `DELETE /api/counters` — **[Admin / Member]**
 
+<Callout title="Warning" type="warning">
+The last one deletes **all counters**. For admins that means everyone's, add `?owner=me` to only delete your own.
+</Callout>
+
 ## Bulk delete
 
-- `POST /api/counters/bulk-delete` — **[Admin / Member / Key]**
+- `POST /api/counters/bulk-delete` — **[Admin / Member]**
 
 ```json title="JSON"
 { "ids": ["abc123", "def456"] }
 ```
+
+## Bulk tags
+
+- `POST /api/counters/bulk-tags` — **[Admin / Member]**
+
+```json title="JSON"
+{ "ids": ["abc123", "def456"], "tags": ["tag_id_here"], "mode": "add" }
+```
+
+- `mode`: `add` keeps the tags they already have, `remove` takes only these off. Leave it out to replace all their tags.
+
+**Example response**
+
+```json title="JSON"
+{
+  "ok": true,
+  "updated": 2,
+  "previous": [
+    { "id": "abc123", "tags": [] },
+    { "id": "def456", "tags": ["tag_xyz"] }
+  ]
+}
+```
+
+`previous` has the tags from before, in case you want to undo it.
 
 ## Export / import
 
 - `GET /api/counters/export` — **[Admin / Member]**
 - `POST /api/counters/export-selected` — **[Admin / Member]**
 - `POST /api/counters/import` — **[Admin / Member]**
+
+`export-selected` takes `ids` like bulk delete. For `import`, send the JSON you got from an export.
 
 ## Embed script
 

@@ -6,7 +6,7 @@ icon: Tag
 
 ---
 
-Tags let you group counters and filter the dashboard.
+Tags let you group counters and filter the dashboard. Every user has their own tags.
 
 ## List tags
 
@@ -25,7 +25,7 @@ Tags let you group counters and filter the dashboard.
 
 ## Create tag
 
-- `POST /api/tags` — **[Admin]**
+- `POST /api/tags` — **[Admin / Member]**
 
 **Example request**
 
@@ -43,7 +43,7 @@ Tags let you group counters and filter the dashboard.
 
 ## Update tag
 
-- `PATCH /api/tags/:id` — **[Admin]**
+- `PATCH /api/tags/:id` — **[Admin / Member]**
 
 **Example request**
 
@@ -61,12 +61,16 @@ Tags let you group counters and filter the dashboard.
 
 ## Delete tag
 
-- `DELETE /api/tags/:id` — **[Admin]**
+- `DELETE /api/tags/:id` — **[Admin / Member]**
 
 **Example response**
 
 ```json title="JSON"
-{ "ok": true, "removed": 1, "cleared": 4 }
+{
+  "ok": true,
+  "removed": { "id": "tag_abc", "name": "Guides", "color": "#3b82f6" },
+  "cleared": 4
+}
 ```
 
 {/* i feel like this looks better */}

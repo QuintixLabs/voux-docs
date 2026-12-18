@@ -46,11 +46,11 @@ If you set the value to `0`, throttling is disabled and every refresh is counted
 
 ## Delete counters inactive for 30 days
 
-This option lets you automatically delete counters that have not received any hits
-for a certain number of days.
+The **Delete inactive** button deletes every counter that has not received any hits
+for **30 days**. Nothing is deleted until you click it and confirm.
 
-If a counter stays inactive for **30 days**, it will first show an **INACTIVE 30D** badge in the dashboard.
-This lets you see which counters are no longer being used before they are deleted.
+To see which counters that would be, pick **Inactive only** under **Sort by** in the dashboard filters.
+You can change the number of days with `INACTIVE_DAYS_THRESHOLD`.
 
 It is useful if:
 - You run a public instance
@@ -65,7 +65,7 @@ Counters that are still receiving hits are never affected.
 
 Voux lets you back up your counters so you do not lose your data.
 
-You can download a backup of your counters as a **JSON** file from the dashboard.
+You can download a backup of your counters as a **JSON** file in **Settings → Backup**.
 The backup includes everything you see in the dashboard: values, notes, labels, tags, and other related data.
 
 Restoring a backup will recreate the counters from the file.

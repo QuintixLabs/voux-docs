@@ -15,10 +15,12 @@ Some options can be changed later from `/settings`, while others are only read w
 
 ### Admin account
 
+Set both to create the owner account when Voux starts for the first time. If you leave them out, you create it on the setup page in your browser instead.
+
 | Name | Default | What it does |
 | ---- | ---- | ---- |
-| `ADMIN_USERNAME` | `admin` | Username for the first owner account. |
-| `ADMIN_PASSWORD` | `change-this-password` | Password for the first owner account. |
+| `ADMIN_USERNAME` | not set | Username for the first owner account. |
+| `ADMIN_PASSWORD` | not set | Password for the first owner account. |
 
 
 
@@ -28,7 +30,7 @@ Some options can be changed later from `/settings`, while others are only read w
 | ---- | ---- | ---- |
 | `PORT` | `8787` | The web server port number. |
 | `PUBLIC_BASE_URL` | based on request | Lets you set a fixed site URL (like `https://counter.yourdomain.com`). |
-| `TRUST_PROXY` | `1` | Controls how Voux detects the real visitor IP when something is in front of it (like a proxy or tunnel). This matters for unique counters and rate limits.<p />Use `1` if Voux is behind something like **Nginx**, **Caddy**, **Cloudflare Tunnel**, or another proxy.<p />Use `false` if Voux is exposed directly to the internet (for example `http://server-ip:8787` with nothing in front).<p />`loopback` is only for special setups where a proxy on the same machine forwards traffic through `localhost`.<p />Most users will only need `1` or `false`. |
+| `TRUST_PROXY` | not set | Controls how Voux finds the real visitor IP when something is in front of it (like a proxy or tunnel). This matters for unique counters and rate limits.<p />**Most people should leave it out.** One proxy or tunnel on the same machine, in Docker or on your local network (**Nginx**, **Caddy**, **Cloudflare Tunnel**, etc.) works without it.<p />Use `2` if there are **two** in front of Voux, for example Cloudflare + your own Nginx.<p />Use `1` if your only proxy has a public IP.<p />Use `false` to never use the IP a proxy sends. |
 | `PRIVATE_MODE` | `false` | If `true`, only users can create new counters. |
 | `ADMIN_PAGE_SIZE` | `5` | How many counters show on each page in the admin panel. |
 | `USERS_PAGE_SIZE` | `4` | How many users show on each page in the users list. |
@@ -36,10 +38,13 @@ Some options can be changed later from `/settings`, while others are only read w
 | `DEFAULT_ALLOWED_MODES` | `unique,unlimited` | Comma-separated list of modes to allow (`unique`, `unlimited`) for counters. |
 | `COUNTER_CREATE_LIMIT` | `5` | How many counters a single IP can create before hitting the one-minute cooldown. |
 | `COUNTER_CREATE_WINDOW_MS` | `60000` | Window length (in ms) for the above limit. Leave it alone unless you need a different window. |
-| `INACTIVE_DAYS_THRESHOLD` | `30` | Days with no hits before a counter shows an "Inactive" badge in the dashboard. |
+| `UNLIMITED_THROTTLE_SECONDS` | `0` | Seconds to wait before counting the same IP again in "Every visit" mode. `0` disables throttling. |
+| `INACTIVE_DAYS_THRESHOLD` | `30` | Days with no hits before a counter counts as inactive. |
 | `BRAND_NAME` | `Voux` | Default display name (used in titles and hero text). |
 | `HOME_TITLE` | `Voux · Simple Free & Open Source Hit Counter` | The homepage `<title>` tag value. |
-| `UNLIMITED_THROTTLE_SECONDS` | `0` | Seconds to wait before counting the same IP again in "Every visit" mode. `0` disables throttling. |
+| `FOOTER_GITHUB` | Voux on GitHub | The GitHub link in the footer. |
+| `FOOTER_KOFI` | Ko-fi of Voux | The Ko-fi link in the footer. |
+| `FOOTER_UPTIME` | status of `voux.fr0st.xyz` | The Uptime link in the footer.|
 
 ### Backups
 
@@ -74,7 +79,7 @@ Some options can be changed later from `/settings`, while others are only read w
 
 | Name | Default | What it does |
 | ---- | ---- | ---- |
-| `DEV_MODE` | `development` | Use `development` in `.env` to serve HTML/JS/CSS with `no-store` caching. |
+| `DEV_MODE` | not set | Use `development` to serve HTML/JS/CSS with `no-store` caching. `npm run dev` already does this. |
 
 {/* i feel like this looks better */}
 &nbsp;

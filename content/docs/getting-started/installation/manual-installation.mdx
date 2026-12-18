@@ -44,7 +44,7 @@ Open `.env` and set your settings.
 <p />
 If you run **Voux** on a public domain, set `PUBLIC_BASE_URL` to your full URL (for example, https://your-domain.com)
 <p />
-If **Voux** is behind a **reverse proxy** or **tunnel** (for example `Nginx`, `Caddy`, `Cloudflare Tunnel`, etc.), also set: `TRUST_PROXY=1`
+A **reverse proxy** or **tunnel** (for example `Nginx`, `Caddy`, `Cloudflare Tunnel`, etc.) works without extra settings. Only if there are **two** in front of **Voux** (like Cloudflare + your own Nginx), set `TRUST_PROXY=2`
 </Callout>
 
 ### 4. Start Voux
@@ -60,7 +60,10 @@ npm start
 
 By default, both commands run at: http://localhost:8787. You can change this by setting the **PORT** value in `.env`
 
-During development, set `NODE_ENV=development` in your `.env` to serve **HTML/JS/CSS** with `no-store` caching.
+- `npm run dev` serves the original files with `no-store` caching and restarts when the server code changes.
+- `npm start` builds smaller files first. Use this one when your instance is online.
+
+The first time, open http://localhost:8787 and create your owner account on the setup page. For safety, the setup page only works on `localhost`. On a server without a browser, set `ADMIN_USERNAME` and `ADMIN_PASSWORD` in `.env` instead.
 
 
 {/* i feel like this looks better */}

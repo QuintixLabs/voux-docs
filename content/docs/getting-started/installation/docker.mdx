@@ -9,20 +9,27 @@ description: Run Voux with Docker.
 
 You can run Voux directly with Docker using a single command:
 
-```bash title="Terminal"
+```bash title="Terminal" tab="Normal"
 docker run -d \
   --name voux \
   -p 8787:8787 \
-  # -e PUBLIC_BASE_URL=https://your-domain.com \
-  # -e TRUST_PROXY=1 \
   -v $(pwd)/data:/app/data \
-  ghcr.io/quintixlabs/voux/voux:latest
+  ghcr.io/quintixlabs/voux:latest
+```
+
+```bash title="Terminal" tab="Public domain"
+docker run -d \
+  --name voux \
+  -p 8787:8787 \
+  -e PUBLIC_BASE_URL=https://your-domain.com \
+  -v $(pwd)/data:/app/data \
+  ghcr.io/quintixlabs/voux:latest
 ```
 
 <Callout title="Read this first" type="warning">
-If you run **Voux** on a public domain, set `PUBLIC_BASE_URL` to your full URL (for example, https://your-domain.com)
+If you run **Voux** on a public domain, use the **Public domain** command and change `https://your-domain.com` to your full URL.
 <p />
-If **Voux** is behind a **reverse proxy** or **tunnel** (for example `Nginx`, `Caddy`, `Cloudflare Tunnel`, etc.), also set: `TRUST_PROXY=1`
+A **reverse proxy** or **tunnel** (for example `Nginx`, `Caddy`, `Cloudflare Tunnel`, etc.) works without extra settings. Only if there are **two** in front of **Voux** (like Cloudflare + your own Nginx), set `TRUST_PROXY=2`
 </Callout>
 
 ---
@@ -36,13 +43,12 @@ Create a `docker-compose.yml` file:
 ```yaml title="docker-compose.yml"
 services:
   voux:
-    image: ghcr.io/quintixlabs/voux/voux:latest
+    image: ghcr.io/quintixlabs/voux:latest
     container_name: voux # remove this if u wanna run more than 1 container
     ports:
       - "8787:8787"
     environment:
       # - PUBLIC_BASE_URL=https://your-domain.com
-      # - TRUST_PROXY: "1"
     volumes:
       - ./data:/app/data
 ```
@@ -50,7 +56,7 @@ services:
 <Callout title="Read this first" type="warning">
 If you run **Voux** on a public domain, set `PUBLIC_BASE_URL` to your full URL (for example, https://your-domain.com)
 <p />
-If **Voux** is behind a **reverse proxy** or **tunnel** (for example `Nginx`, `Caddy`, `Cloudflare Tunnel`, etc.), also set: `TRUST_PROXY=1`
+A **reverse proxy** or **tunnel** (for example `Nginx`, `Caddy`, `Cloudflare Tunnel`, etc.) works without extra settings. Only if there are **two** in front of **Voux** (like Cloudflare + your own Nginx), set `TRUST_PROXY=2`
 </Callout>
 
 
@@ -59,6 +65,14 @@ Then start it:
 ```bash title="Terminal"
 docker compose up -d
 ```
+
+---
+
+## First start
+
+Open http://localhost:8787 and create your owner account on the setup page. For safety, the setup page only works on `localhost`.
+
+If Voux runs on a server without a browser, set `ADMIN_USERNAME` and `ADMIN_PASSWORD` instead. See [Environment Variables](/docs/configuration/environment-variables) for all the settings.
 
 
 {/* i feel like this looks better */}

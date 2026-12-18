@@ -106,9 +106,10 @@ All user endpoints are admin-only.
 
 ## Rules
 
-- Only the **owner** can edit or delete admins.
+- Only the **owner** can create, edit, or delete admins.
 - Admins can manage **members** (role `user`).
-- You cannot delete your own account.
+- You cannot delete your own account here. Members and admins can do that with `DELETE /api/profile` and `{ "currentPassword": "..." }`. The owner can't.
+- New passwords need at least `8` characters and can't be a common one.
 - You can't delete the last admin.
 
 {/* i feel like this looks better */}

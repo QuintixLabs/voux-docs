@@ -39,6 +39,8 @@ curl -X POST http://localhost:8787/api/login \
 }
 ```
 
+To create, edit, or delete something with the cookie, also send your Voux URL as the `Origin` header (like `Origin: http://localhost:8787`). Without it you get `csrf_blocked`.
+
 Check the session:
 
 - `GET /api/session` — **[Admin / Member]**
@@ -53,6 +55,16 @@ Admins can make API keys in **Settings → API keys**.
 
 - Send `X-Voux-Key: <token>` in the request headers.
 - Keys can be limited to specific counters.
+- Keys can only edit and delete counters. They can't list them or change their tags.
+
+**Example request**
+
+```bash title="Terminal"
+curl -X POST http://localhost:8787/api/counters/abc123/value \
+  -H "X-Voux-Key: your-token" \
+  -H "Content-Type: application/json" \
+  --data-raw "{\"value\":120}"
+```
 
 {/* i feel like this looks better */}
 &nbsp;

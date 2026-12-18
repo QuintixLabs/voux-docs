@@ -51,5 +51,17 @@ In short:
 - **Key** = API key
 - **Public** = open to everyone
 
+---
+
+## Errors
+
+Errors look like `{ "error": "unauthorized" }`.
+
+- `400` = something in your request is wrong
+- `401` = not logged in, or the key is wrong
+- `403` = you are not allowed to do that
+- `404` = it does not exist
+- `429` = too many requests, try again later
+
 {/* i feel like this looks better */}
 &nbsp;

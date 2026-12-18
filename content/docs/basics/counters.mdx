@@ -21,23 +21,23 @@ When creating a counter, you can choose between `2` modes:
 
 **This mode counts only one visit per IP.**
 
-If the same IP visits the page again, it will not increase the counter.
+If the same IP visits the page again, it will not increase the counter. The IP is scrambled before it is saved, so the database never holds real IPs.
 This is useful if you want something closer to **"real"** visitors.
 
 ---
 
 ### Every-visit
 
-**This mode counts every page load and stores the visitor IP.**
+**This mode counts every page load.**
 
 Refreshing the page will increase the counter each time, depending on the throttle setting.
-By default, the throttle is `0s`, meaning every refresh counts. The IP is only used for throttling and stats, not to prevent counting.
+By default, the throttle is `0s`, meaning every refresh counts. The visitor IP is only used for throttling and stats, and is scrambled before it is saved.
 
 You can think of this like an old-school hit counter from early web days.
 
 ---
 
-After creating a counter, Voux gives you both an **embed script** and an **SVG embed**.
+Every counter has both an **embed script** and an **SVG embed**. The main page shows them after you create a counter, and in the dashboard you get them from the copy button on the counter.
 Once you place it on your website, views will start counting automatically.
 
 <strong>From the dashboard, you can also edit counters, add notes, and use filters to manage them.</strong>

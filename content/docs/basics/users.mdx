@@ -24,9 +24,8 @@ Voux has **3** user roles.
 The Owner is the first account created on the instance.
 - There is only one Owner
 - The Owner has full access to everything
-- The Owner has the same permissions as an Admin
-
-**The Owner role only shows who owns the instance.**
+- Only the Owner can manage Admins and their permissions
+- The Owner account cannot be deleted
 
 ---
 
@@ -38,7 +37,7 @@ They can:
 - Create and manage users
 - Access backups and advanced features
 
-**Admins have the same permissions as the Owner, but cannot delete the Owner.**
+**What an Admin can really do depends on their [permissions](#admin-permissions). Admins cannot edit or delete the Owner or other Admins.**
 
 ---
 
@@ -103,10 +102,18 @@ To create a new user:
 1. Enter a **username**
 2. <small>(Optional)</small> set a **display name**
 3. Choose a **role**
-4. Set a **password**
+4. Set a **password** (at least `8` characters, and not a common one)
 5. Click **Create user**
 
 The new user can log in immediately using the credentials you set.
+
+---
+
+## Deleting an account
+
+Members and Admins can delete their own account from their **Profile** page. They have to enter their password to confirm.
+
+Their counters keep working, but have no owner anymore. They do not come back if the same person makes a new account, even with the same username.
 
 
 ---

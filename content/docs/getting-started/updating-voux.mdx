@@ -42,11 +42,15 @@ See the Docker setup here: [🐋 Docker](/docs/getting-started/installation/dock
 
 ### Docker Run
 
-Pull the latest image, then restart the container to apply the update:
+Pull the latest image and remove the old container:
 
 ```bash title="Terminal"
-docker pull ghcr.io/quintixlabs/voux/voux:latest
+docker pull ghcr.io/quintixlabs/voux:latest
+docker stop voux
+docker rm voux
 ```
+
+Then start it again from the same folder with your `docker run` command. Your data stays in the `data` folder.
 
 ### Docker Compose
 
