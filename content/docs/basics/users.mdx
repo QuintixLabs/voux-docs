@@ -47,6 +47,7 @@ Members have limited access. They can:
 - Create counters
 - Manage **only their own** counters
 - Download backups for their own counters only
+- Create API keys for their own counters
 
 **They cannot:**
 - Change instance settings
@@ -68,7 +69,7 @@ Admin permissions control what admins are allowed to do.
 **Allows admins to change names, titles, and visual settings.**
 
 ### API keys
-**Allows admins to create and manage API keys.**
+**Allows admins to create and manage API keys of the instance.**
 
 ### Users
 **Allows admins to create, edit, and remove users.**
@@ -106,6 +107,22 @@ To create a new user:
 5. Click **Create user**
 
 The new user can log in immediately using the credentials you set.
+
+---
+
+## Authenticator app (2FA)
+
+Everyone can turn this on in their **Profile**. You scan a QR code with an app like Google Authenticator, and Voux asks for a code from it when you log in.
+
+You also get `10` backup codes. Save them, each one works once if you lose your phone. The key button in your **Profile** shows the ones you have left, and you can make new ones there.
+
+If a member lost both, turn it off for them on the **Users** page. If you are the Owner and lost both, run this on your server:
+
+```bash title="Terminal"
+npm run totp-off -- your-username
+```
+
+API keys keep working without a code.
 
 ---
 

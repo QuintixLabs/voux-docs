@@ -1,6 +1,6 @@
 ---
 title: API keys
-description: Create and manage owner API keys.
+description: Create and manage API keys.
 icon: Key
 ---
 
@@ -9,9 +9,15 @@ icon: Key
 API keys are for scripts and automation.  
 Add the header `X-Voux-Key: <token>` to use them.
 
+You can also make them in **Settings → API keys**.
+
+- Keys can list, edit and delete counters. They can't create them or change their tags.
+- Keys of members only work on their own counters, and can make `120` requests per minute.
+- Members can have up to `25` keys. Deleting an account also deletes its keys.
+
 ## List keys
 
-- `GET /api/api-keys` — **[Admin]**
+- `GET /api/api-keys` — **[Admin / Member]**
 
 **Example response**
 
@@ -21,6 +27,7 @@ Add the header `X-Voux-Key: <token>` to use them.
     {
       "id": "key_abc",
       "name": "Deploy",
+      "ownerId": null,
       "scope": "global",
       "allowedCounters": [],
       "createdAt": 1700000000000,
@@ -33,7 +40,9 @@ Add the header `X-Voux-Key: <token>` to use them.
 
 ## Create a key
 
-- `POST /api/api-keys` — **[Admin]**
+- `POST /api/api-keys` — **[Admin / Member]**
+
+- `scope`: `global` for every counter (your own if you're a member), or `limited` for the ones in `counters`
 
 **Example request**
 
@@ -48,6 +57,7 @@ Add the header `X-Voux-Key: <token>` to use them.
   "key": {
     "id": "key_abc",
     "name": "My key",
+    "ownerId": null,
     "scope": "limited",
     "allowedCounters": ["abc123"]
   },
@@ -59,7 +69,7 @@ Save the token right away. You won't see it again.
 
 ## Delete a key
 
-- `DELETE /api/api-keys/:id` — **[Admin]**
+- `DELETE /api/api-keys/:id` — **[Admin / Member]**
 
 **Example response**
 

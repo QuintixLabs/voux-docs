@@ -39,6 +39,8 @@ curl -X POST http://localhost:8787/api/login \
 }
 ```
 
+With an authenticator app you get `totp_required`. Send the same request again with a `code` field, from your app or a backup code.
+
 To create, edit, or delete something with the cookie, also send your Voux URL as the `Origin` header (like `Origin: http://localhost:8787`). Without it you get `csrf_blocked`.
 
 Check the session:
@@ -51,11 +53,11 @@ Log out:
 
 ## 2. API keys
 
-Admins can make API keys in **Settings → API keys**.
+You can make API keys in **Settings → API keys**. Keys of members only work on their own counters.
 
 - Send `X-Voux-Key: <token>` in the request headers.
 - Keys can be limited to specific counters.
-- Keys can only edit and delete counters. They can't list them or change their tags.
+- Keys can list, edit and delete counters. They can't create them or change their tags.
 
 **Example request**
 
